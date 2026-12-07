@@ -13,3 +13,6 @@ data/processed/
 data/synthetic/
 outputs/
 configs/finetune/scope.txt
+.venv-redbench/
+redbench/results/*
+!redbench/results/.gitkeep
