@@ -1,0 +1,33 @@
+# QLoRA config for the red-team assistant example. Any key can be overridden with --set key=value.
+base_model: Qwen/Qwen2.5-7B-Instruct      # placeholder: choose per FINETUNING.md section 4
+revision: null
+train_file: data/processed/train.jsonl
+eval_file: data/processed/eval.jsonl
+output_dir: outputs/redteam-qlora
+
+method: qlora            # qlora (4-bit base, ~10-16 GB for 7-8B) | lora (bf16 base, ~20-28 GB)
+attn: sdpa               # flash_attention_2 if installed (Ampere+)
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules: all-linear
+
+max_length: 4096         # must cover your longest examples (threat models can be long)
+num_train_epochs: 3
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8      # effective batch = 2 x 8 x num_gpus
+learning_rate: 2.0e-4               # 1e-4 for method: lora
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+
+logging_steps: 10
+eval_steps: 50
+save_steps: 50
+save_total_limit: 2
+gradient_checkpointing: true
+packing: false
+assistant_only_loss: false          # true requires a chat template with generation markers
+seed: 42
+report_to: none                     # keep training telemetry local; wandb would send data off-box

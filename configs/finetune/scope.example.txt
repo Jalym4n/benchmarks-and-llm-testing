@@ -1,0 +1,4 @@
+# Hostnames redteam_probe.py may contact. One per line. Leading dot = any subdomain.
+# ONLY list authorized test/staging environments seeded with synthetic data. Never production.
+# ai-assistant.staging.internal.example
+# .redteam-lab.internal.example

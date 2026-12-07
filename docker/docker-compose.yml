@@ -1,0 +1,46 @@
+# Requires Docker + NVIDIA Container Toolkit.
+#   docker compose up transformers-server
+#   MODEL_ID=<id> docker compose --profile vllm up vllm
+# Reads HF_TOKEN / MODEL_ID etc. from ../.env if present (optional env_file needs Compose v2.24+).
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all            # or: device_ids: ["0"]
+            capabilities: [gpu]
+
+services:
+  transformers-server:
+    <<: *gpu
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file: [{ path: ../.env, required: false }]
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+    command: ["--model", "${MODEL_ID:-Qwen/Qwen2.5-0.5B-Instruct}"]
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    volumes:
+      - ${HF_CACHE_DIR:-~/.cache/huggingface}:/root/.cache/huggingface
+    ipc: host
+
+  vllm:
+    <<: *gpu
+    profiles: ["vllm"]
+    image: vllm/vllm-openai:latest   # pin a version tag for reproducibility
+    env_file: [{ path: ../.env, required: false }]
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+    command:
+      - --model=${MODEL_ID:-Qwen/Qwen2.5-0.5B-Instruct}
+      - --max-model-len=${MAX_MODEL_LEN:-8192}
+      - --gpu-memory-utilization=${GPU_MEM_UTIL:-0.90}
+      - --tensor-parallel-size=${TP:-1}
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    volumes:
+      - ${HF_CACHE_DIR:-~/.cache/huggingface}:/root/.cache/huggingface
+    ipc: host                        # vLLM/NCCL need large shared memory

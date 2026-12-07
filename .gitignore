@@ -1,0 +1,15 @@
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.env
+models/*
+!models/.gitkeep
+results/*.jsonl
+.DS_Store
+# fine-tuning artifacts (sensitive; keep on encrypted storage, not in git)
+data/raw/
+data/processed/
+data/synthetic/
+outputs/
+configs/finetune/scope.txt

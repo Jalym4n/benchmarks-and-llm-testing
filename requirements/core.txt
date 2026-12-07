@@ -1,0 +1,8 @@
+# PyTorch is NOT listed here on purpose: install the CUDA build first (scripts/setup_env.sh does this).
+transformers>=4.45
+accelerate>=1.0
+huggingface_hub>=0.25
+safetensors
+sentencepiece
+protobuf
+psutil

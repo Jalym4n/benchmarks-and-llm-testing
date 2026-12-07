@@ -1,0 +1,9 @@
+# Fine-tuning extras (install on top of core.txt + quant.txt)
+peft>=0.12
+trl>=0.12
+datasets>=2.20
+bitsandbytes>=0.43
+pyyaml
+# Optional, better PHI detection than regex (names/locations):
+# presidio-analyzer
+# then: python -m spacy download en_core_web_lg

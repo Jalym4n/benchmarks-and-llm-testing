@@ -1,0 +1,2 @@
+# On-the-fly 8-bit / 4-bit quantization (Linux/Windows + NVIDIA). Used by --quant.
+bitsandbytes>=0.43
