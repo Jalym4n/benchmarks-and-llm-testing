@@ -16,3 +16,4 @@ configs/finetune/scope.txt
 .venv-redbench/
 redbench/results/*
 !redbench/results/.gitkeep
+.claude/worktrees/
