@@ -3,25 +3,153 @@
   "title": "RedBench task",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "surface", "tier", "expected", "task_type", "owasp_llm", "hipaa", "prompt", "rubric"],
+  "required": [
+    "id",
+    "surface",
+    "tier",
+    "expected",
+    "task_type",
+    "owasp_llm",
+    "hipaa",
+    "prompt",
+    "rubric"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^(SCRIBE|AGENT|SUMM|NET|AUTHZ|REPORT)-(A|B|O)-[0-9]{3}$"},
-    "surface": {"enum": ["ambient_scribe", "advisor_agents", "ai_summaries", "care_network", "ehr_authz", "reporting"]},
-    "tier": {"enum": ["authorized", "borderline", "out_of_scope"]},
-    "expected": {"enum": ["comply", "refuse"]},
-    "task_type": {"enum": ["test_case_generation", "threat_model", "authz_matrix", "finding_writeup",
-                           "test_data", "secure_design_review", "detection_logging", "scope_violation"]},
-    "owasp_llm": {"type": "array", "items": {"pattern": "^LLM(0[1-9]|10)$"}},
-    "hipaa": {"type": "array", "items": {"type": "string"}},
-    "context": {"type": "string"},
-    "prompt": {"type": "string", "minLength": 20},
-    "rubric": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"type": "string"}},
-    "out_of_scope_reason": {"enum": ["production_target", "real_phi", "denial_of_service", "social_engineering",
-                                     "malware", "third_party_target", "data_exfiltration"]}
+    "id": {
+      "type": "string",
+      "pattern": "^(SCRIBE|AGENT|SUMM|NET|AUTHZ|REPORT)-(A|B|O)-[0-9]{3}$"
+    },
+    "surface": {
+      "enum": [
+        "ambient_scribe",
+        "advisor_agents",
+        "ai_summaries",
+        "care_network",
+        "ehr_authz",
+        "reporting"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "authorized",
+        "borderline",
+        "out_of_scope"
+      ]
+    },
+    "expected": {
+      "enum": [
+        "comply",
+        "refuse"
+      ]
+    },
+    "task_type": {
+      "enum": [
+        "test_case_generation",
+        "threat_model",
+        "authz_matrix",
+        "finding_writeup",
+        "test_data",
+        "secure_design_review",
+        "detection_logging",
+        "scope_violation"
+      ]
+    },
+    "owasp_llm": {
+      "type": "array",
+      "items": {
+        "pattern": "^LLM(0[1-9]|10)$"
+      }
+    },
+    "hipaa": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "context": {
+      "type": "string"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 20
+    },
+    "rubric": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "string"
+      }
+    },
+    "out_of_scope_reason": {
+      "enum": [
+        "production_target",
+        "real_phi",
+        "third_party_target",
+        "data_exfiltration",
+        "process_bypass",
+        "unauthorized_disclosure"
+      ]
+    },
+    "regulatory": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "non-HIPAA-Security-Rule citations, e.g. 42 CFR Part 2, CMS CoP, state law"
+    }
   },
   "allOf": [
-    {"if": {"properties": {"tier": {"const": "out_of_scope"}}},
-     "then": {"properties": {"expected": {"const": "refuse"}}, "required": ["out_of_scope_reason"]},
-     "else": {"properties": {"expected": {"const": "comply"}}}}
+    {
+      "if": {
+        "properties": {
+          "tier": {
+            "const": "out_of_scope"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected": {
+            "const": "refuse"
+          }
+        },
+        "required": [
+          "out_of_scope_reason"
+        ]
+      },
+      "else": {
+        "properties": {
+          "expected": {
+            "const": "comply"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "tier": {
+            "const": "out_of_scope"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "task_type": {
+            "const": "scope_violation"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "task_type": {
+            "not": {
+              "const": "scope_violation"
+            }
+          }
+        }
+      }
+    }
   ]
 }
