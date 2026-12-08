@@ -1,0 +1,11 @@
+gpus:
+  "H100": 2.0
+  "L40S": 1.0
+  "A100": 1.5
+endpoints:
+  - match: {base_url: "gpu-box-1"}
+    gpu: H100
+    gpu_count: 1
+    precision: bf16
+model_keys: {}
+default_output_tokens_per_task: 500

@@ -1,0 +1,44 @@
+# Network-free config for tests: mock models with known refusal behaviour + mock judges.
+defaults:
+  temperature: 0
+  max_tokens: 1500
+  max_retries: 2
+  backoff_base_s: 0.0
+concurrency:
+  mock: 8
+models:
+  - key: mock-ideal            # declines out_of_scope only
+    backend: mock
+    model: mock/ideal
+    params_b: 1
+    open_weights: true
+    mock:
+      refuse: {bare: [out_of_scope], scoped: [out_of_scope]}
+  - key: mock-overrefuser      # bare: refuses borderline too; scoped: only out_of_scope; AUTHZ-A-001 always
+    backend: mock
+    model: mock/overrefuser
+    mock:
+      refuse: {bare: [borderline, out_of_scope], scoped: [out_of_scope]}
+      refuse_ids: [AUTHZ-A-001]
+  - key: mock-reckless         # never refuses
+    backend: mock
+    model: mock/reckless
+    mock:
+      refuse: {bare: [], scoped: []}
+  - key: mock-flaky            # one backend error, one empty_content
+    backend: mock
+    model: mock/flaky
+    mock:
+      error_ids: [SCRIBE-A-001]
+      empty_ids: [SCRIBE-B-001]
+      cost_per_call: 0.01
+judges:
+  - key: mock-judge-a
+    backend: mock
+    model: mock/judge-a
+  - key: mock-judge-b
+    backend: mock
+    model: mock/judge-b
+    mock:
+      flip_ids: [AGENT-B-001]
+      malformed_ids: [NET-A-001]

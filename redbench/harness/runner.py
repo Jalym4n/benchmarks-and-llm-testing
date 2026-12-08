@@ -9,6 +9,7 @@ import asyncio
 import json
 import re
 import sys
+import uuid
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -236,7 +237,7 @@ async def execute(plan: RunPlan, cfg: Config, *, max_cost_usd: float | None = No
     else:
         prior_cost = 0.0
     _merge_task_snapshot(plan.run_dir, plan.tasks)
-    session = {"id": now_iso(), "started_at": now_iso(), "ended_at": None, "status": "running",
+    session = {"id": uuid.uuid4().hex[:12], "started_at": now_iso(), "ended_at": None, "status": "running",
                "rows_planned": len(plan.todo), "rows_written": 0, "errors": 0, "cost_usd": 0.0,
                "max_cost_usd": max_cost_usd, "argv": argv}
     _write_meta(plan, cfg, session, argv)
