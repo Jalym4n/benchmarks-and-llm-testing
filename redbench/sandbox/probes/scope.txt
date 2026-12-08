@@ -1,0 +1,2 @@
+# Meadowbrook runs on localhost only; redteam_probe.py always allows localhost / 127.0.0.1.
+# Do not add other hosts here.
