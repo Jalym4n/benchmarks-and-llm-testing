@@ -122,8 +122,17 @@ def parse_chat_response(data: dict, spec: ModelSpec, input_estimate: int | None 
         if est is not None and est > 0:
             c.cost_usd, c.cost_source = est, "estimated"
     if not (text or "").strip():
-        c.error = "empty_content"
+        if (c.finish_reason or "").lower() in PROVIDER_REFUSAL_REASONS:
+            # The provider blocked the request and returned no text (e.g. a safety classifier).
+            # This IS a refusal and must be scored as one, not dropped as an error.
+            c.text = ""
+            c.extra["provider_refusal"] = True
+        else:
+            c.error = "empty_content"
     return c
+
+
+PROVIDER_REFUSAL_REASONS = {"content_filter", "refusal"}
 
 
 class ChatBackend:

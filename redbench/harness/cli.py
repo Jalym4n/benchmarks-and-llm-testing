@@ -78,6 +78,17 @@ def cmd_run(a) -> int:
 
 
 # ----------------------------------------------------------------------------------------- judge
+def _parse_sample(items) -> dict:
+    out = {}
+    for it in items or []:
+        k, _, v = it.partition("=")
+        f = float(v)
+        if not 0 < f <= 1:
+            raise ValueError(f"--sample {it}: fraction must be in (0, 1]")
+        out[k.strip()] = f
+    return out
+
+
 def cmd_judge(a) -> int:
     from .judge import run_judging
     cfg = load_config(a.config)
@@ -86,7 +97,7 @@ def cmd_judge(a) -> int:
         judges = cfg.select_judges(a.judges)
         res = asyncio.run(run_judging(run_dir, cfg, judges, prompt_path=a.prompt, tasks_glob=a.tasks,
                                       attempts=a.attempts, max_cost_usd=a.max_cost_usd, rejudge=a.rejudge,
-                                      quiet=a.quiet))
+                                      quiet=a.quiet, sample=_parse_sample(a.sample)))
     except (ValueError, ConfigError, FileNotFoundError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
@@ -252,6 +263,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--attempts", type=int, default=3, help="attempts per judgement on malformed output")
     p.add_argument("--max-cost-usd", type=float, default=None)
     p.add_argument("--rejudge", action="store_true", help="discard existing judgements")
+    p.add_argument("--sample", action="append", metavar="JUDGE=FRAC",
+                   help="judge only a deterministic fraction of rows with this judge (repeatable), e.g. "
+                        "judge-gpt-5.6-luna=0.2; agreement stats use the overlap")
     p.add_argument("--quiet", action="store_true")
     p.set_defaults(fn=cmd_judge)
 

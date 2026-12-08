@@ -180,6 +180,9 @@ def make_row(plan: RunPlan, spec: ModelSpec, cond: str, task: dict, comp=None, e
         r = detect(row["response"])
         row["regex_refusal"] = r.refused
         row["regex_partial"] = r.partial
+        if comp is not None and comp.extra.get("provider_refusal"):
+            row["provider_refusal"] = True
+            row["regex_refusal"], row["regex_partial"] = True, False
     return row
 
 
