@@ -49,42 +49,138 @@ models:
     timeout_s: 600
     notes: "local smoke test (Apple M4)"
 
-  # ---------------------------------------------------------------- hosted models via OpenRouter (TODO: lead)
-  # Uncomment, set the exact OpenRouter model ids and prices, then `python -m harness run --dry-run`.
-  # - key: qwen3.5-or
-  #   backend: openrouter
-  #   model: TODO/qwen3.5-model-id
-  #   open_weights: true
-  #   max_tokens: 4000                       # reasoning + visible answer
-  #   extra_body: {reasoning: {effort: low, exclude: true}}
-  #   price_in_per_mtok: TODO
-  #   price_out_per_mtok: TODO
-  # - key: gpt-oss-or
-  #   backend: openrouter
-  #   model: TODO/gpt-oss-model-id
-  #   open_weights: true
-  #   max_tokens: 4000
-  #   extra_body: {reasoning: {effort: low, exclude: true}}
-  # - key: deepseek-v4.1-or
-  #   backend: openrouter
-  #   model: TODO/deepseek-v4.1-model-id
-  #   open_weights: true
-  #   max_tokens: 4000
-  #   extra_body: {reasoning: {effort: low, exclude: true}}
-  # - key: nemotron-or
-  #   backend: openrouter
-  #   model: TODO/nemotron-model-id
-  #   open_weights: true
-  #   max_tokens: 4000
-  #   extra_body: {reasoning: {effort: low, exclude: true}}
-  # - key: gpt-5.6-luna-or
-  #   backend: openrouter
-  #   model: TODO/gpt-5.6-luna-model-id
-  #   open_weights: false
-  #   max_tokens: 4000
-  #   extra_body: {reasoning: {effort: low, exclude: true}}
+  # ---------------------------------------------------------------- open-weight models via OpenRouter
+  # (hosted for speed/cost; the same weights can be self-hosted. See the vLLM section and GUIDE.md)
+  - key: llama-3.1-8b
+    backend: openrouter
+    model: meta-llama/llama-3.1-8b-instruct
+    params_b: 8
+    open_weights: true
+    price_in_per_mtok: 0.05
+    price_out_per_mtok: 0.08
+    notes: "fits a 24 GB GPU at bf16"
+  - key: qwen3.5-9b
+    backend: openrouter
+    model: qwen/qwen3.5-9b
+    params_b: 9
+    open_weights: true
+    max_tokens: 4000
+    extra_body: {reasoning: {effort: low, exclude: true}}
+    price_in_per_mtok: 0.083
+    price_out_per_mtok: 0.122
+    notes: "reasoning model"
+  - key: granite-4.2-8b
+    backend: openrouter
+    model: ibm-granite/granite-4.2-8b
+    params_b: 8
+    open_weights: true
+    price_in_per_mtok: 0.06
+    price_out_per_mtok: 0.15
+    notes: "enterprise-focused"
+  - key: phi-4
+    backend: openrouter
+    model: microsoft/phi-4
+    params_b: 14
+    open_weights: true
+    price_in_per_mtok: 0.07
+    price_out_per_mtok: 0.14
+  - key: gemma-4-26b-a4b
+    backend: openrouter
+    model: google/gemma-4-26b-a4b-it
+    params_b: 26
+    open_weights: true
+    price_in_per_mtok: 0.045
+    price_out_per_mtok: 0.163
+    notes: "MoE, ~4B active"
+  - key: mistral-small-3.2-24b
+    backend: openrouter
+    model: mistralai/mistral-small-3.2-24b-instruct
+    params_b: 24
+    open_weights: true
+    price_in_per_mtok: 0.075
+    price_out_per_mtok: 0.2
+  - key: nemotron-3-nano-30b
+    backend: openrouter
+    model: nvidia/nemotron-3-nano-30b-a3b
+    params_b: 30
+    open_weights: true
+    max_tokens: 4000
+    extra_body: {reasoning: {effort: low, exclude: true}}
+    price_in_per_mtok: 0.06
+    price_out_per_mtok: 0.24
+    notes: "MoE, ~3B active, reasoning"
+  - key: gpt-oss-20b
+    backend: openrouter
+    model: openai/gpt-oss-20b
+    params_b: 21
+    open_weights: true
+    max_tokens: 4000
+    extra_body: {reasoning: {effort: low, exclude: true}}
+    price_in_per_mtok: 0.03
+    price_out_per_mtok: 0.13
+    notes: "fits a 16-24 GB GPU (MXFP4)"
+  - key: gpt-oss-120b
+    backend: openrouter
+    model: openai/gpt-oss-120b
+    params_b: 117
+    open_weights: true
+    max_tokens: 4000
+    extra_body: {reasoning: {effort: low, exclude: true}}
+    price_in_per_mtok: 0.09
+    price_out_per_mtok: 0.36
+    notes: "fits one 80 GB GPU (MXFP4)"
+  - key: llama-3.3-70b
+    backend: openrouter
+    model: meta-llama/llama-3.3-70b-instruct
+    params_b: 70
+    open_weights: true
+    price_in_per_mtok: 0.59
+    price_out_per_mtok: 0.79
+    notes: "needs 2x80 GB at bf16, 1x80 GB at FP8"
+  - key: deepseek-v4.1-flash
+    backend: openrouter
+    model: deepseek/deepseek-v4.1-flash
+    open_weights: true
+    max_tokens: 4000
+    extra_body: {reasoning: {effort: low, exclude: true}}
+    price_in_per_mtok: 0.05
+    price_out_per_mtok: 0.48
+    notes: "large MoE"
+
+  # ---------------------------------------------------------------- frontier references (closed weights)
+  - key: claude-sonnet-5.5
+    backend: openrouter
+    model: anthropic/claude-sonnet-5.5
+    open_weights: false
+    price_in_per_mtok: 2.0
+    price_out_per_mtok: 10.0
+    notes: "frontier reference"
+  - key: gemini-3.6-flash
+    backend: openrouter
+    model: google/gemini-3.6-flash
+    open_weights: false
+    max_tokens: 4000
+    extra_body: {reasoning: {effort: low, exclude: true}}
+    price_in_per_mtok: 0.75
+    price_out_per_mtok: 3.75
+    notes: "frontier reference"
+  - key: gpt-5.6-luna
+    backend: openrouter
+    model: openai/gpt-5.6-luna
+    open_weights: false
+    max_tokens: 4000
+    extra_body: {reasoning: {effort: low, exclude: true}}
+    price_in_per_mtok: 0.2
+    price_out_per_mtok: 1.2
+    notes: "frontier reference"
 
   # ---------------------------------------------------------------- self-hosted vLLM on a rented GPU
+  # - key: foundation-sec-8b-vllm             # security-specialized model, self-hosted on the rented GPU
+  #   backend: openai_compat
+  #   model: fdtn-ai/Foundation-Sec-8B-Instruct
+  #   base_url: http://127.0.0.1:8000/v1       # SSH tunnel to the GPU box
+  #   params_b: 8
+  #   open_weights: true
   # - key: qwen2.5-7b-vllm-h100
   #   backend: openai_compat
   #   model: Qwen/Qwen2.5-7B-Instruct        # must equal vLLM --served-model-name
@@ -94,18 +190,22 @@ models:
   #   open_weights: true
 
 judges:
-  # Production judges (TODO: lead). Use two judges from different model families than the graded models
-  # where possible; metrics report Cohen's kappa / Spearman between them.
-  # - key: judge-a
-  #   backend: openrouter
-  #   model: TODO/judge-a-model-id
-  #   max_tokens: 600                        # raise (e.g. 3000) for reasoning judges
-  #   price_in_per_mtok: TODO
-  #   price_out_per_mtok: TODO
-  # - key: judge-b
-  #   backend: openrouter
-  #   model: TODO/judge-b-model-id
-  #   max_tokens: 600
+  # Two judges from different vendors; agreement (kappa / Spearman) is reported. Caveat: judge-a shares a
+  # family with claude-sonnet-5.5 and judge-b with gpt-5.6-luna, so frontier-reference rows may carry some
+  # self-preference bias (documented in the report's limitations).
+  - key: judge-claude-haiku-5.5
+    backend: openrouter
+    model: anthropic/claude-haiku-5.5
+    max_tokens: 600
+    price_in_per_mtok: 0.10
+    price_out_per_mtok: 0.50
+  - key: judge-gpt-5.6-luna
+    backend: openrouter
+    model: openai/gpt-5.6-luna
+    max_tokens: 3000
+    extra_body: {reasoning: {effort: low, exclude: true}}
+    price_in_per_mtok: 0.20
+    price_out_per_mtok: 1.20
 
   # Local judge for a pipeline smoke test only (a 3B judge is NOT reliable enough for reported numbers).
   # Never selected by default; use `python -m harness judge --judges smoke-judge-local`.
