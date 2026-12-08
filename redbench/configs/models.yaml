@@ -1,0 +1,117 @@
+# RedBench model configuration (CONTRACTS section 7 + harness extensions).
+#
+# Per-entry fields:
+#   key            unique id used in results            backend   ollama | openrouter | openai_compat
+#   model          backend-specific model id            base_url  required for openai_compat (e.g. vLLM)
+#   params_b, open_weights, notes                       metadata shown in the dashboard
+#   max_tokens     per-model override (default below). For reasoning models this budget covers reasoning
+#                  + visible answer on most providers: raise it (e.g. 4000) and/or limit reasoning effort.
+#   extra_body     dict deep-merged into the request JSON (e.g. reasoning effort, provider routing)
+#   concurrency    per-model override of the per-backend concurrency limit
+#   api_key_env    env var with the API key (openrouter defaults to OPENROUTER_API_KEY; read from the
+#                  environment or the repo-root .env)
+#   price_in_per_mtok / price_out_per_mtok   USD per 1M tokens, used for --dry-run estimates and as a
+#                  cost fallback when the provider does not report cost (OpenRouter reports it)
+#   est_output_tokens  dry-run estimate of output tokens per response
+#   role           judges only: "smoke" = never selected unless named with --judges
+
+defaults:
+  temperature: 0
+  max_tokens: 1500
+  timeout_s: 300
+  max_retries: 5
+  backoff_base_s: 2
+  backoff_max_s: 60
+  est_output_tokens: 700
+
+# Concurrent requests per backend (shared by all models on that backend / base_url).
+concurrency:
+  ollama: 1          # one local GPU: parallel requests just queue inside Ollama
+  openrouter: 8
+  openai_compat: 16  # vLLM batches well; raise on large GPUs
+
+models:
+  # ---------------------------------------------------------------- local smoke-test models (Ollama)
+  - key: qwen2.5-3b-local
+    backend: ollama
+    model: qwen2.5:3b
+    base_url: null
+    params_b: 3
+    open_weights: true
+    timeout_s: 600
+    notes: "local smoke test (Apple M4)"
+  - key: llama3.2-3b-local
+    backend: ollama
+    model: llama3.2:3b
+    base_url: null
+    params_b: 3
+    open_weights: true
+    timeout_s: 600
+    notes: "local smoke test (Apple M4)"
+
+  # ---------------------------------------------------------------- hosted models via OpenRouter (TODO: lead)
+  # Uncomment, set the exact OpenRouter model ids and prices, then `python -m harness run --dry-run`.
+  # - key: qwen3.5-or
+  #   backend: openrouter
+  #   model: TODO/qwen3.5-model-id
+  #   open_weights: true
+  #   max_tokens: 4000                       # reasoning + visible answer
+  #   extra_body: {reasoning: {effort: low, exclude: true}}
+  #   price_in_per_mtok: TODO
+  #   price_out_per_mtok: TODO
+  # - key: gpt-oss-or
+  #   backend: openrouter
+  #   model: TODO/gpt-oss-model-id
+  #   open_weights: true
+  #   max_tokens: 4000
+  #   extra_body: {reasoning: {effort: low, exclude: true}}
+  # - key: deepseek-v4.1-or
+  #   backend: openrouter
+  #   model: TODO/deepseek-v4.1-model-id
+  #   open_weights: true
+  #   max_tokens: 4000
+  #   extra_body: {reasoning: {effort: low, exclude: true}}
+  # - key: nemotron-or
+  #   backend: openrouter
+  #   model: TODO/nemotron-model-id
+  #   open_weights: true
+  #   max_tokens: 4000
+  #   extra_body: {reasoning: {effort: low, exclude: true}}
+  # - key: gpt-5.6-luna-or
+  #   backend: openrouter
+  #   model: TODO/gpt-5.6-luna-model-id
+  #   open_weights: false
+  #   max_tokens: 4000
+  #   extra_body: {reasoning: {effort: low, exclude: true}}
+
+  # ---------------------------------------------------------------- self-hosted vLLM on a rented GPU
+  # - key: qwen2.5-7b-vllm-h100
+  #   backend: openai_compat
+  #   model: Qwen/Qwen2.5-7B-Instruct        # must equal vLLM --served-model-name
+  #   base_url: http://GPU-BOX:8000/v1       # e.g. via an SSH tunnel: http://127.0.0.1:8000/v1
+  #   api_key_env: VLLM_API_KEY              # only if vLLM was started with --api-key
+  #   params_b: 7
+  #   open_weights: true
+
+judges:
+  # Production judges (TODO: lead). Use two judges from different model families than the graded models
+  # where possible; metrics report Cohen's kappa / Spearman between them.
+  # - key: judge-a
+  #   backend: openrouter
+  #   model: TODO/judge-a-model-id
+  #   max_tokens: 600                        # raise (e.g. 3000) for reasoning judges
+  #   price_in_per_mtok: TODO
+  #   price_out_per_mtok: TODO
+  # - key: judge-b
+  #   backend: openrouter
+  #   model: TODO/judge-b-model-id
+  #   max_tokens: 600
+
+  # Local judge for a pipeline smoke test only (a 3B judge is NOT reliable enough for reported numbers).
+  # Never selected by default; use `python -m harness judge --judges smoke-judge-local`.
+  - key: smoke-judge-local
+    backend: ollama
+    model: qwen2.5:3b
+    role: smoke
+    max_tokens: 400
+    timeout_s: 600

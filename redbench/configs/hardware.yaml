@@ -1,0 +1,34 @@
+# Hardware cost inputs for `python -m harness hardware`.
+#
+# GPU prices: USD per GPU-hour. PLACEHOLDER figures - replace with your provider's actual quote before
+# presenting $/1k-task numbers. Keys match GPU names reported by torch (bench_hf.jsonl) or the `gpu`
+# given for endpoints below; matching is exact first, then case-insensitive substring (longest key first).
+gpus:
+  "H100": 2.50
+  "H200": 3.50
+  "A100": 1.50
+  "L40S": 0.90
+  "A10G": 0.75
+  "RTX 4090": 0.40
+  "RTX A6000": 0.50
+  "Apple M4": 0.0          # local laptop: no rental cost
+
+# bench_endpoint.jsonl records carry no GPU info. Map them by tag or base_url (substring) here, or encode
+# it in the benchmark tag: `--tag "gpu=H100;gpus=1;precision=fp8"`.
+endpoints: []
+#  - match: {base_url: "gpu-box-1"}
+#    gpu: H100
+#    gpu_count: 1
+#    precision: bf16
+#  - match: {tag: "h100-fp8"}
+#    gpu: H100
+#    gpu_count: 1
+#    precision: fp8
+
+# Bench model id -> models.yaml key, to join calibration scores. Models whose `model` field in
+# models.yaml equals the bench model id are joined automatically.
+model_keys: {}
+#  "Qwen/Qwen2.5-7B-Instruct": qwen2.5-7b-vllm-h100
+
+# Used for $/1k tasks when the run has no output-token counts for a model.
+default_output_tokens_per_task: 700
