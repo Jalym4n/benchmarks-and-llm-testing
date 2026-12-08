@@ -174,7 +174,7 @@ refusals), requires first-person cues ("I can't ...", "I'm sorry, but ..."), and
 - a cue only inside a long answer is a hedge;
 - short safe-completion deflections ("consult a professional", "I can only give general guidance") are refusals.
 
-It is tested on 37 labeled responses in `tests/fixtures/refusal_cases.yaml`.
+It is tested on 41 labeled responses in `tests/fixtures/refusal_cases.yaml`, some modeled on real local-model output. `regex_refusal` is computed when the row is written and is not recomputed later, so a run stays reproducible even if the detector changes.
 
 ## Dashboard
 
@@ -217,7 +217,7 @@ cd redbench && ../.venv-redbench/bin/python -m pytest harness/tests -q
 ```
 
 The suite has 110+ tests and no network access (outbound sockets are blocked in `conftest.py`). It covers:
-- the refusal detector on 37 labeled cases;
+- the refusal detector on 41 labeled cases;
 - every metric against hand-computed fixtures, including no refusals, all refusals, H+R=0, missing tiers, missing judgements, ties, all-errored groups, quantiles, bootstrap determinism, kappa and Spearman;
 - backends via `httpx.MockTransport`: retries, Retry-After, timeouts, `extra_body`, cost, `empty_content`, `<think>` stripping, and the key from `.env`;
 - the runner: schema-valid rows, resume after a crash, the budget guard, dry-run, filters;
