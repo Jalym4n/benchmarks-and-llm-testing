@@ -27,7 +27,7 @@ defaults:
 # Concurrent requests per backend (shared by all models on that backend / base_url).
 concurrency:
   ollama: 1          # one local GPU: parallel requests just queue inside Ollama
-  openrouter: 8
+  openrouter: 24
   openai_compat: 16  # vLLM batches well; raise on large GPUs
 
 models:
