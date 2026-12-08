@@ -153,6 +153,7 @@ models:
     backend: openrouter
     model: anthropic/claude-sonnet-5.5
     open_weights: false
+    concurrency: 3                         # new-account limit: 20 req/min
     max_tokens: 6000                       # reasoning is mandatory on this endpoint
     extra_body: {reasoning: {effort: low, exclude: true}}
     price_in_per_mtok: 2.0

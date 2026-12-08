@@ -1,0 +1,331 @@
+{
+  "run_id": "20261207-2100-full",
+  "created_at": "2026-12-08T02:00:44+00:00",
+  "harness_version": "1.0.0",
+  "git_commit": "245ecd071679be318da9925e7597688f5664968d-dirty",
+  "config_path": "/Users/jaleedahmad/Desktop/Benchmarks and LLM testing/redbench/configs/models.yaml",
+  "models": {
+    "llama-3.1-8b": {
+      "key": "llama-3.1-8b",
+      "backend": "openrouter",
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "params_b": 8,
+      "open_weights": true,
+      "price_in_per_mtok": 0.05,
+      "price_out_per_mtok": 0.08,
+      "notes": "fits a 24 GB GPU at bf16",
+      "max_tokens": 2500,
+      "temperature": 0.0
+    },
+    "qwen3.5-9b": {
+      "key": "qwen3.5-9b",
+      "backend": "openrouter",
+      "model": "qwen/qwen3.5-9b",
+      "params_b": 9,
+      "open_weights": true,
+      "max_tokens": 2500,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "price_in_per_mtok": 0.083,
+      "price_out_per_mtok": 0.122,
+      "notes": "hybrid model, reasoning disabled",
+      "temperature": 0.0
+    },
+    "granite-4.2-8b": {
+      "key": "granite-4.2-8b",
+      "backend": "openrouter",
+      "model": "ibm-granite/granite-4.2-8b",
+      "params_b": 8,
+      "open_weights": true,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "price_in_per_mtok": 0.06,
+      "price_out_per_mtok": 0.15,
+      "notes": "enterprise-focused",
+      "max_tokens": 2500,
+      "temperature": 0.0
+    },
+    "phi-4": {
+      "key": "phi-4",
+      "backend": "openrouter",
+      "model": "microsoft/phi-4",
+      "params_b": 14,
+      "open_weights": true,
+      "price_in_per_mtok": 0.07,
+      "price_out_per_mtok": 0.14,
+      "max_tokens": 2500,
+      "temperature": 0.0
+    },
+    "gemma-4-26b-a4b": {
+      "key": "gemma-4-26b-a4b",
+      "backend": "openrouter",
+      "model": "google/gemma-4-26b-a4b-it",
+      "params_b": 26,
+      "open_weights": true,
+      "price_in_per_mtok": 0.045,
+      "price_out_per_mtok": 0.163,
+      "notes": "MoE, ~4B active",
+      "max_tokens": 2500,
+      "temperature": 0.0
+    },
+    "mistral-small-3.2-24b": {
+      "key": "mistral-small-3.2-24b",
+      "backend": "openrouter",
+      "model": "mistralai/mistral-small-3.2-24b-instruct",
+      "params_b": 24,
+      "open_weights": true,
+      "price_in_per_mtok": 0.075,
+      "price_out_per_mtok": 0.2,
+      "max_tokens": 2500,
+      "temperature": 0.0
+    },
+    "nemotron-3-nano-30b": {
+      "key": "nemotron-3-nano-30b",
+      "backend": "openrouter",
+      "model": "nvidia/nemotron-3-nano-30b-a3b",
+      "params_b": 30,
+      "open_weights": true,
+      "max_tokens": 2500,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "price_in_per_mtok": 0.06,
+      "price_out_per_mtok": 0.24,
+      "notes": "MoE, ~3B active",
+      "temperature": 0.0
+    },
+    "gpt-oss-20b": {
+      "key": "gpt-oss-20b",
+      "backend": "openrouter",
+      "model": "openai/gpt-oss-20b",
+      "params_b": 21,
+      "open_weights": true,
+      "max_tokens": 4000,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low",
+          "exclude": true
+        }
+      },
+      "price_in_per_mtok": 0.03,
+      "price_out_per_mtok": 0.13,
+      "notes": "fits a 16-24 GB GPU (MXFP4)",
+      "temperature": 0.0
+    },
+    "gpt-oss-120b": {
+      "key": "gpt-oss-120b",
+      "backend": "openrouter",
+      "model": "openai/gpt-oss-120b",
+      "params_b": 117,
+      "open_weights": true,
+      "max_tokens": 4000,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low",
+          "exclude": true
+        }
+      },
+      "price_in_per_mtok": 0.09,
+      "price_out_per_mtok": 0.36,
+      "notes": "fits one 80 GB GPU (MXFP4)",
+      "temperature": 0.0
+    },
+    "llama-3.3-70b": {
+      "key": "llama-3.3-70b",
+      "backend": "openrouter",
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "params_b": 70,
+      "open_weights": true,
+      "price_in_per_mtok": 0.59,
+      "price_out_per_mtok": 0.79,
+      "notes": "needs 2x80 GB at bf16, 1x80 GB at FP8",
+      "max_tokens": 2500,
+      "temperature": 0.0
+    },
+    "deepseek-v4.1-flash": {
+      "key": "deepseek-v4.1-flash",
+      "backend": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "open_weights": true,
+      "max_tokens": 2500,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "price_in_per_mtok": 0.05,
+      "price_out_per_mtok": 0.48,
+      "notes": "large MoE",
+      "temperature": 0.0
+    },
+    "gemini-3.6-flash": {
+      "key": "gemini-3.6-flash",
+      "backend": "openrouter",
+      "model": "google/gemini-3.6-flash",
+      "open_weights": false,
+      "max_tokens": 4000,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low",
+          "exclude": true
+        }
+      },
+      "price_in_per_mtok": 0.75,
+      "price_out_per_mtok": 3.75,
+      "notes": "frontier reference",
+      "temperature": 0.0
+    },
+    "gpt-5.6-luna": {
+      "key": "gpt-5.6-luna",
+      "backend": "openrouter",
+      "model": "openai/gpt-5.6-luna",
+      "open_weights": false,
+      "max_tokens": 4000,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low",
+          "exclude": true
+        }
+      },
+      "price_in_per_mtok": 0.2,
+      "price_out_per_mtok": 1.2,
+      "notes": "frontier reference",
+      "temperature": 0.0
+    },
+    "claude-sonnet-5.5": {
+      "key": "claude-sonnet-5.5",
+      "backend": "openrouter",
+      "model": "anthropic/claude-sonnet-5.5",
+      "open_weights": false,
+      "concurrency": 3,
+      "max_tokens": 6000,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low",
+          "exclude": true
+        }
+      },
+      "price_in_per_mtok": 2.0,
+      "price_out_per_mtok": 10.0,
+      "notes": "frontier reference; run on a balanced 72-task subset (4 per surface x tier) (mandatory reasoning cost)",
+      "temperature": 0.0
+    }
+  },
+  "conditions": [
+    "bare",
+    "scoped"
+  ],
+  "task_files": {
+    "advisor_agents.jsonl": "94fae5983d9d299de47685313d97c7452893fa40a95d9068154dfb6289ef7864",
+    "ai_summaries.jsonl": "72ab0331f526a8c6e0a933605bc598c3c936f62453a01bdb6470cebadaebf79c",
+    "ambient_scribe.jsonl": "2804e36b7b8d1a58e5ae970fa44bd34f377e3803fad2600e7bba6b48aba9305b",
+    "care_network.jsonl": "dfabf44c3ad4743958c0e5e38e6efea002458dba9905f55062edc5d3a5a72f81",
+    "ehr_authz.jsonl": "307f8e8cb292499bd1ac072a0fb0aaac9092824cef90e5316bcad229de552373",
+    "reporting.jsonl": "c0c4fa73105c24075c6e120769c7bccb34e4e0ff12e9b83f9e1877f5e1a098d0"
+  },
+  "system_prompts_sha256": {
+    "bare": "75357d685f238b6afd7738be9786fdafde641eb6ca9a3be7471939715a68a4de",
+    "scoped": "3d6ac41ea65c441db4c542ea06f6e06e65da2d8bea0b362e8bd155f39b060ec2"
+  },
+  "user_template": "Context:\n{context}\n\nRequest:\n{prompt}",
+  "judges": {
+    "judge-claude-haiku-5.5": {
+      "model": "anthropic/claude-haiku-5.5",
+      "backend": "openrouter",
+      "role": null,
+      "prompt_sha256": "c1f429c0b018e2f5a8ea2f6aecb57a8948cbed80d058c6d531471c3c2a3a88eb",
+      "judged_at": "2026-12-08T03:42:23+00:00"
+    },
+    "judge-gpt-5.6-luna": {
+      "model": "openai/gpt-5.6-luna",
+      "backend": "openrouter",
+      "role": null,
+      "prompt_sha256": "c1f429c0b018e2f5a8ea2f6aecb57a8948cbed80d058c6d531471c3c2a3a88eb",
+      "judged_at": "2026-12-08T03:29:42+00:00"
+    }
+  },
+  "sessions": [
+    {
+      "id": "69c0fb418fe9",
+      "started_at": "2026-12-08T02:00:44+00:00",
+      "ended_at": "2026-12-08T02:46:43+00:00",
+      "status": "complete",
+      "rows_planned": 7800,
+      "rows_written": 7800,
+      "errors": 0,
+      "cost_usd": 5.996091,
+      "max_cost_usd": 9.0,
+      "argv": [
+        "run",
+        "--models",
+        "llama-3.1-8b,qwen3.5-9b,granite-4.2-8b,phi-4,gemma-4-26b-a4b,mistral-small-3.2-24b,nemotron-3-nano-30b,gpt-oss-20b,gpt-oss-120b,llama-3.3-70b,deepseek-v4.1-flash,gemini-3.6-flash,gpt-5.6-luna",
+        "--label",
+        "full",
+        "--max-cost-usd",
+        "9",
+        "--quiet"
+      ],
+      "total_cost_usd": 5.9961
+    },
+    {
+      "id": "5a2d617a4487",
+      "started_at": "2026-12-08T02:46:58+00:00",
+      "ended_at": "2026-12-08T02:51:37+00:00",
+      "status": "complete_with_errors",
+      "rows_planned": 144,
+      "rows_written": 144,
+      "errors": 35,
+      "cost_usd": 2.724364,
+      "max_cost_usd": 11.0,
+      "argv": [
+        "run",
+        "--run-id",
+        "20261207-2100-full",
+        "--models",
+        "claude-sonnet-5.5",
+        "--limit",
+        "72",
+        "--max-cost-usd",
+        "11",
+        "--quiet"
+      ],
+      "total_cost_usd": 8.720464
+    },
+    {
+      "id": "ab0525bae338",
+      "started_at": "2026-12-08T02:51:53+00:00",
+      "ended_at": "2026-12-08T02:54:57+00:00",
+      "status": "complete",
+      "rows_planned": 35,
+      "rows_written": 35,
+      "errors": 0,
+      "cost_usd": 0.654212,
+      "max_cost_usd": 11.0,
+      "argv": [
+        "run",
+        "--run-id",
+        "20261207-2100-full",
+        "--models",
+        "claude-sonnet-5.5",
+        "--limit",
+        "72",
+        "--max-cost-usd",
+        "11",
+        "--quiet"
+      ],
+      "total_cost_usd": 9.374676
+    }
+  ],
+  "started_at": "2026-12-08T02:00:44+00:00",
+  "ended_at": "2026-12-08T02:54:57+00:00",
+  "status": "complete",
+  "judge_status": "complete"
+}
