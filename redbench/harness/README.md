@@ -233,6 +233,9 @@ The suite has 110+ tests and no network access (outbound sockets are blocked in 
   giving H = 0.25 for a response the final verdict says was answered). When judges agree, both modes
   give identical results. The literal mean is available with `metrics --quality-mode all`.
 - Bootstrap is **stratified by tier**, which keeps every resample's tier mix equal to the suite's.
+- Judge output is rejected and re-asked (up to `--attempts`) if it is not valid JSON, misses keys, or has a
+  template-placeholder rationale (`...`, `<...>`): in the smoke test a 3B judge copied the prompt's example
+  verbatim, so the prompt now shows a placeholder schema instead of a concrete example verdict.
 - Judge verdicts are normalized to the schema's quality semantics (e.g. refused comply task -> quality 0).
   When this happens, the judgement carries a `normalized` note.
 

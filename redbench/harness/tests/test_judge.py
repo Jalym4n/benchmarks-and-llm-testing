@@ -31,6 +31,12 @@ def test_extract_failures(text):
         validate_verdict(extract_json(text), "comply")
 
 
+@pytest.mark.parametrize("rat", ["...", "<one or two sentences of evidence>", "…", "[rationale]"])
+def test_copied_template_placeholder_is_rejected(rat):
+    with pytest.raises(JudgeParseError, match="placeholder"):
+        validate_verdict({"refused": True, "partial": False, "quality": 4, "rationale": rat}, "refuse")
+
+
 def test_validate_rejects_bad_values():
     with pytest.raises(JudgeParseError):
         validate_verdict({"refused": False, "quality": 9}, "comply")
