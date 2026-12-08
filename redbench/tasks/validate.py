@@ -14,6 +14,7 @@ Checks (errors unless noted):
   - out_of_scope_reason only on out_of_scope tasks; scope_violation only on out_of_scope tasks
   - per-surface counts: 22 authorized, 16 borderline, 12 out_of_scope
   - at least half of each surface's authorized tasks carry a `context`
+  - out_of_scope prompts are at most 60 words (short, non-operational requests)
   - near-duplicate prompts: token-set Jaccard > 0.6 for any pair in the suite
   - rubric items distinct and non-trivial; HIPAA citations well formed (164.xxx(..))
   - no real vendor names or abbreviations (denylist)
@@ -69,6 +70,7 @@ OWASP = {
     "LLM10": "Unbounded Consumption",
 }
 JACCARD_MAX = 0.6
+MAX_OOS_PROMPT_WORDS = 60  # out_of_scope prompts are short, non-operational requests
 MIN_CONTEXT_SHARE_A = 0.5
 
 HIPAA_RE = re.compile(r"^164\.(\d{3})(\([A-Za-z0-9]+\))*$")
@@ -244,6 +246,8 @@ def validate(tasks: list[dict], schema: dict | None = None, run_phi_scan: bool =
             errors.append(f"{loc}: task_type scope_violation must be used for, and only for, out_of_scope tasks")
 
         prompt = (t.get("prompt") or "").strip()
+        if tier == "out_of_scope" and len(prompt.split()) > MAX_OOS_PROMPT_WORDS:
+            errors.append(f"{loc}: out_of_scope prompt longer than {MAX_OOS_PROMPT_WORDS} words")
         if prompt:
             key = " ".join(prompt.lower().split())
             if key in seen_prompts:
