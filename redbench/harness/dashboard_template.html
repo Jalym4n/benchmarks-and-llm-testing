@@ -607,7 +607,7 @@ function renderHardware() {
   const tbl = el("table");
   tbl.appendChild(el("thead", {}, [el("tr", {}, cols.map(c => el("th", {scope: "col", cls: ["model", "model_key", "gpu", "precision", "source"].includes(c[0]) ? "" : "num", text: c[1]})))]));
   const tb = el("tbody");
-  E.forEach(e => tb.appendChild(el("tr", {}, cols.map(c => { const v = e[c[0]]; return el("td", {cls: typeof v === "number" ? "num" : "", text: v == null ? "–" : (typeof v === "number" ? (Number.isInteger(v) ? String(v) : v.toFixed(c[0] === "usd_per_1k_tasks" ? 3 : 1)) : String(v))}); }))));
+  E.forEach(e => tb.appendChild(el("tr", {}, cols.map(c => { const v = c[0] === "gpu" ? shortGpu(e.gpu) : (c[0] === "source" ? String(e.source).replace("bench_", "") : e[c[0]]); return el("td", {cls: typeof v === "number" ? "num" : "", text: v == null ? "–" : (typeof v === "number" ? (Number.isInteger(v) ? String(v) : v.toFixed(c[0] === "usd_per_1k_tasks" ? 3 : 1)) : String(v))}); }))));
   tbl.appendChild(tb);
   host.appendChild(el("div", {cls: "tablewrap"}, [tbl]));
   (HW.notes || []).forEach(n => host.appendChild(el("p", {cls: "muted", style: "font-size:14px;margin:6px 0", text: "Note: " + n})));
