@@ -17,3 +17,5 @@ configs/finetune/scope.txt
 redbench/results/*
 !redbench/results/.gitkeep
 .claude/worktrees/
+# private meeting notes (not for the public repo)
+redbench/MEETING_PREP.md
